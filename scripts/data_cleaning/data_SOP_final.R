@@ -2,7 +2,7 @@
 #Script: data_SOP
 
 #Author: Charlie McGown, Jettarin Jintaketgam
-#Last update: 23/11/2026
+#Last update: 30/11/2026
 
 #Description: This script loads all data files and combine into one dataframe which
 #             is saved as combined_raw.csv
@@ -61,11 +61,13 @@ passed_files <- c()
 failed_files <- c()
 failed_file_reasons <- c()
 
-#---------------------------------------------------------------
+#####
 # Failed-record log
 # Every record removed at any step is stored here with the step and the reason,
 # then written to data_failed.csv at the end of the script.
-#---------------------------------------------------------------
+#
+
+
 failed_log <- list()
 
 # store rows in the log (all columns converted to text so different steps can be combined)
@@ -210,7 +212,7 @@ for (row in 1:nrow(data_cleaned)){
   data_cleaned[row, "gene_accession_id"] <- value
 }
 
-#6. Clean the gene_symbol
+#### 6 Clean the gene_symbol
 for (row in 1:nrow(data_cleaned)){
   value <- data_cleaned[row, "gene_symbol"]
   value <- tolower(value)
@@ -224,7 +226,8 @@ for (row in 1:nrow(data_cleaned)){
 
 projects <- c("KOMP","EUCOMM","NCOM","TIGM","NARL","IST12471H5")
 
-#7. Clean the allele_symbol
+##### 7 Clean the allele_symbol
+                      
 for (row in 1:nrow(data_cleaned)){
   gene <- data_cleaned[row,"gene_symbol"]
   gene <- tolower(gene)
@@ -319,12 +322,12 @@ for (row in 1:nrow(data_cleaned)){
   data_cleaned[row, "mouse_life_stage"] <- value
 }
 
-#---------------------------------------------------------------
+##########################
 # QC steps 11-17
 # Each step checks EVERY row (no break), records why a row failed,
 # moves it to the failed log and keeps the rest in data_cleaned
-#---------------------------------------------------------------
 
+                      
 #11. QC the p-value
 data_cleaned$p_value <- as.numeric(data_cleaned$p_value)
 bad <- is.na(data_cleaned$p_value) | data_cleaned$p_value < 0 | data_cleaned$p_value > 1
@@ -452,10 +455,12 @@ data_cleaned$allele_symbol[data_cleaned$gene_accession_id == "MGI:95917"] <- 	"H
 
 write.csv(data_cleaned, "data_cleaned.csv", row.names = FALSE)
 
-#---------------------------------------------------------------
+
+                      
 # Failed records: rejected files, missing values and every QC failure
 # qc_step and fail_reason are the first columns
-#---------------------------------------------------------------
+
+                    
 if (length(failed_log) > 0) {
   data_failed <- bind_rows(failed_log) %>%
     relocate(analysis_id, qc_step, fail_reason)
@@ -476,10 +481,3 @@ if (length(files) != nrow(data_cleaned) + nrow(data_failed)) {
 }
 
 # 27919 original files
-# 26401 cleaned files
-# 1518 failed files
-
-#  1 file dimension       11 p-value    13 allele_symbol   14 strain_name      
-#        1                1                2                1           
-#   17 duplicate  3 missing value
-#      71             1442
