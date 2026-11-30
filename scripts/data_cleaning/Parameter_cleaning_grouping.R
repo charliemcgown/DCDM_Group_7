@@ -9,7 +9,7 @@
 #             The output is saved into 6 files based on the parameter groups.
 #Author: Jettarin Jintaketgam
 # edited by: Charlie McGown
-#Last update: 26/11/2026
+#Last update: 30/11/2026
 
 #1. load library and data
 library(dplyr)
@@ -78,14 +78,15 @@ write.csv(data_cleaned,"IMPC_parameter_description_cleaned.csv",row.names = FALS
 parameter_group <- c("weight","brain","image","cd8","bone","kidney",
                      "heart","eye","lung","liver","skin","blood","glucose","hair")
 
-groupAndSave <- function(parameter){
+groupAndSave <- function(keyword){
   data_group <- data_cleaned %>%
-    filter(grepl(parameter, name, ignore.case = TRUE))
-  fileName <- paste0("IMPC_parameter_description_",parameter,".csv")
-  write.csv(data_group,fileName,row.names = FALSE)
+    filter(grepl(keyword, parameter_name, ignore.case = TRUE))
+  fileName <- paste0("IMPC_parameter_description_", keyword, ".csv")
+  write.csv(data_group, fileName, row.names = FALSE)
+  print(paste(keyword, ":", nrow(data_group), "rows"))
 }
 
-for (name in parameter_group){
-  groupAndSave(name)
+for (keyword in parameter_group){
+  groupAndSave(keyword)
 }
 
