@@ -27,7 +27,7 @@ Database Client: DBeaver Community Edition 26.2.2
 ## 1. Data Access & Governance
 Raw IMPC data (27,919 .csv files) and supplementary files were accessed and egressed via KCL's Trusted Research Environment (TRE) (\\rds.er.kcl.ac.uk\<project_id>) following formal egress approval.
 
-## 2. Primary IMPC Data Cleaning (scripts/ 
+## 2. Primary IMPC Data Cleaning (scripts/data_cleaning/data_SOP_final.R)
 Merges all 27,919 .csv files into a single unified phenotype table.
 Corrects typographical errors, standardises character casing, trims whitespace, and strips non-standard characters.
 Removes and logs rows with missing (NA) values in required fields, while permitting NA values in lacz_* annotation columns (flagged via a dedicated QC column).
