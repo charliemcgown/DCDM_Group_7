@@ -8,7 +8,7 @@ The workflow standardises raw IMPC phenotype records and supplementary files aga
 
 # Repository Structure
 
-NEED TO INCLUDE AT THE END 
+### NEED TO INCLUDE AT THE END - extra which will look nice
 
 # Software & Environment Versions
 RStudio: 2026.10.0+233
@@ -40,21 +40,21 @@ Validates records against an updated SOP:
 Deduplicates analysis_id entries by retaining the first occurrence and logging whether discarded duplicates were identical or differed in specific columns.
 Outputs data_cleaned.csv and a separate data_failed.csv recording the failure step and reason for every excluded record.
 
-## 3. Supplementary File Curation (scripts/
-Bespoke Homology Data: Converted from .txt to .csv, filtered to retain entries with a valid mouse Ensembl ID and at least one human/chimpanzee homology match, reshaped from wide to long format to remove duplicate pairs, and cross-referenced against data_cleaned.csv by gene symbol.
+## 3. Supplementary File Curation (scripts/data_cleaning/)
+Bespoke Homology Data (scripts/data_cleaning/clean_bespoke_task.R): Converted from .txt to .csv, filtered to retain entries with a valid mouse Ensembl ID and at least one human/chimpanzee homology match, reshaped from wide to long format to remove duplicate pairs, and cross-referenced against data_cleaned.csv by gene symbol.
 
-Gene–Disease Links: Standardised missing values and split multi-value |-delimited mouse_genotype_id entries into atomic rows (1NF) for relational linking.
+Gene–Disease Links (scripts/data_cleaning/Disease_cleaning.R): Standardised missing values and split multi-value |-delimited mouse_genotype_id entries into atomic rows (1NF) for relational linking.
 
-Parameter Descriptions & Grouping: Deduplicated records, standardised NA values, validated stable IDs (15–20 characters), corrected corrupted "Naive" strings, and partitioned parameters into 14 parameter group .csv files (3 collaborator-specified groups + 11 additional groups).
+Parameter Descriptions & Grouping (scripts/data_cleaning/parameter_cleaning_grouping.R): Deduplicated records, standardised NA values, validated stable IDs (15–20 characters), corrected corrupted "Naive" strings, and partitioned parameters into 14 parameter group .csv files (3 collaborator-specified groups + 11 additional groups).
 
 ## 4. Relational Database (database/)
-Designed a normalised, extensible schema in drawDB (database/schema_drawdb.png) using linking tables to eliminate redundancy.
+Designed a normalised, extensible schema in drawDB (database/Group7DCDM_schema.png) using linking tables to eliminate redundancy.
 
-Built and populated the schema in MySQL 9.7.2 via DBeaver 26.2.2, exported the database dump (database/impc_database_dump.sql), and uploaded it to the HPC.
+Built and populated the schema in MySQL 9.7.2 via DBeaver 26.2.2 (scripts/MySQL/database_script_group7.sql), exported the database dump (database/impc_database_dump.sql), and uploaded it to the HPC.
 
-Demonstrated database functionality using scripts/03_demonstration_queries.sql to retrieve significant phenotype procedures, disease associations, and homology coverage for target genes.
+Demonstrated database functionality using scripts/MySQL/database_script_group7.sql to retrieve significant phenotype procedures, disease associations, and homology coverage for target genes.
 
-## 5. Interactive RShiny Dashboard (scripts/shiny_app/app.R)
+## 5. Interactive RShiny Dashboard (scripts/R_shiny/app.R)
 Built directly from data_cleaned.csv, providing three core views:
 
 - Gene Knockout Explorer: Displays statistical phenotype scores across all tested phenotypes for a selected knockout mouse, highlighting significant traits.
