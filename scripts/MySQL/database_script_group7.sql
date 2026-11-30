@@ -486,7 +486,7 @@ UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, 
 UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'bone'   FROM impc_parameter_description_bone
 UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'brain'  FROM impc_parameter_description_brain
 UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'blood'  FROM impc_parameter_description_blood
-UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'bone'  FROM impc_parameter_description_bone
+UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'liver'  FROM impc_parameter_description_liver
 UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'eye'  FROM impc_parameter_description_eye
 UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'glucose'  FROM impc_parameter_description_glucose
 UNION ALL SELECT impc_parameter_orig_id, parameter_name, parameter_description, parameterId, 'hair'  FROM impc_parameter_description_hair
@@ -708,7 +708,7 @@ JOIN gene_diseases gd ON gd.hgnc_id = TRIM(di.hgnc_id)
 WHERE di.mouse_genotype_id IS NOT NULL;
 
 # CM has file saved differently to JJ
-#RENAME TABLE `bespoke_homology_long_unique` TO `bespoke_homology_cleaned`;
+RENAME TABLE `bespoke_homology_long_unique` TO `bespoke_homology_cleaned`;
 
 # homology
 
@@ -788,413 +788,7 @@ DROP VIEW IF EXISTS v_lacz_long, v_parameter_source;
 # relate to the bespoke task.
 
 
-# EACH INDIVIDUAL TARGET GENE
-# RNF20
-
-SET @target_gene = 'Rnf20';
-SELECT 
-    g.gene_accession_id,
-    g.gene_symbol,
-    hg.hgnc_id,
-    hg.human_gene_symbol,
-    hg.human_gene_name,
-    d.do_id,
-    d.do_term_name,
-    dmg.mgi_genotype_id
-FROM genes g
-LEFT JOIN human_genes hg            ON hg.gene_accession_id = g.gene_accession_id
-LEFT JOIN gene_diseases gd          ON gd.hgnc_id = hg.hgnc_id
-LEFT JOIN diseases d                ON d.do_id = gd.do_id
-LEFT JOIN disease_model_genotypes dmg ON dmg.gene_disease_id = gd.gene_disease_id
-WHERE g.gene_symbol = @target_gene;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    s.strain_name,
-    ls.life_stage_name,
-    p.parameter_stable_id,
-    p.parameter_name,
-    p.parameter_description,
-    pr.procedure_name,
-    pr.is_mandatory,
-    pg.group_name AS parameter_group,
-    an.p_value,
-    an.passed_sop
-FROM genes g
-JOIN alleles a                      ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an                    ON an.allele_symbol = a.allele_symbol
-JOIN strains s                      ON s.strain_id = an.strain_id
-JOIN life_stages ls                 ON ls.life_stage_id = an.life_stage_id
-JOIN parameters p                   ON p.parameter_stable_id = an.parameter_stable_id
-LEFT JOIN parameter_procedures pp   ON pp.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN procedures pr             ON pr.procedure_id = pp.procedure_id
-LEFT JOIN parameter_group_members pgm ON pgm.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN parameter_groups pg       ON pg.group_id = pgm.group_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.p_value ASC;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    ls.life_stage_name,
-    t.tissue_name,
-    es.status_name AS expression_status
-FROM genes g
-JOIN alleles a                ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an              ON an.allele_symbol = a.allele_symbol
-JOIN life_stages ls           ON ls.life_stage_id = an.life_stage_id
-JOIN lacz_expression le       ON le.analysis_id = an.analysis_id
-JOIN tissues t                ON t.tissue_id = le.tissue_id
-JOIN expression_statuses es   ON es.status_id = le.status_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.analysis_id, t.tissue_name;
-
-SELECT 
-    g.gene_symbol,
-    hmg.mouse_ensembl_gene_id,
-    sp.species_name AS target_species,
-    hom.target_gene_stable_id,
-    hom.target_gene_name,
-    ht.homology_type_name AS homology_type,
-    ca.ancestor_name AS last_common_ancestor,
-    hom.pct_target_identical_to_query
-FROM query_genes q
-JOIN genes g                  ON g.gene_accession_id = q.gene_accession_id
-JOIN homology_mouse_genes hmg ON hmg.gene_accession_id = g.gene_accession_id
-JOIN homologs hom             ON hom.mouse_ensembl_gene_id = hmg.mouse_ensembl_gene_id
-JOIN species sp               ON sp.species_id = hom.species_id
-LEFT JOIN homology_types ht   ON ht.homology_type_id = hom.homology_type_id
-LEFT JOIN common_ancestors ca ON ca.ancestor_id = hom.ancestor_id
-ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
-
-
-# Ivd
-
-SET @target_gene = 'Ivd';
-SELECT 
-    g.gene_accession_id,
-    g.gene_symbol,
-    hg.hgnc_id,
-    hg.human_gene_symbol,
-    hg.human_gene_name,
-    d.do_id,
-    d.do_term_name,
-    dmg.mgi_genotype_id
-FROM genes g
-LEFT JOIN human_genes hg            ON hg.gene_accession_id = g.gene_accession_id
-LEFT JOIN gene_diseases gd          ON gd.hgnc_id = hg.hgnc_id
-LEFT JOIN diseases d                ON d.do_id = gd.do_id
-LEFT JOIN disease_model_genotypes dmg ON dmg.gene_disease_id = gd.gene_disease_id
-WHERE g.gene_symbol = @target_gene;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    s.strain_name,
-    ls.life_stage_name,
-    p.parameter_stable_id,
-    p.parameter_name,
-    p.parameter_description,
-    pr.procedure_name,
-    pr.is_mandatory,
-    pg.group_name AS parameter_group,
-    an.p_value,
-    an.passed_sop
-FROM genes g
-JOIN alleles a                      ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an                    ON an.allele_symbol = a.allele_symbol
-JOIN strains s                      ON s.strain_id = an.strain_id
-JOIN life_stages ls                 ON ls.life_stage_id = an.life_stage_id
-JOIN parameters p                   ON p.parameter_stable_id = an.parameter_stable_id
-LEFT JOIN parameter_procedures pp   ON pp.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN procedures pr             ON pr.procedure_id = pp.procedure_id
-LEFT JOIN parameter_group_members pgm ON pgm.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN parameter_groups pg       ON pg.group_id = pgm.group_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.p_value ASC;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    ls.life_stage_name,
-    t.tissue_name,
-    es.status_name AS expression_status
-FROM genes g
-JOIN alleles a                ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an              ON an.allele_symbol = a.allele_symbol
-JOIN life_stages ls           ON ls.life_stage_id = an.life_stage_id
-JOIN lacz_expression le       ON le.analysis_id = an.analysis_id
-JOIN tissues t                ON t.tissue_id = le.tissue_id
-JOIN expression_statuses es   ON es.status_id = le.status_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.analysis_id, t.tissue_name;
-
-SSELECT 
-    g.gene_symbol,
-    hmg.mouse_ensembl_gene_id,
-    sp.species_name AS target_species,
-    hom.target_gene_stable_id,
-    hom.target_gene_name,
-    ht.homology_type_name AS homology_type,
-    ca.ancestor_name AS last_common_ancestor,
-    hom.pct_target_identical_to_query
-FROM query_genes q
-JOIN genes g                  ON g.gene_accession_id = q.gene_accession_id
-JOIN homology_mouse_genes hmg ON hmg.gene_accession_id = g.gene_accession_id
-JOIN homologs hom             ON hom.mouse_ensembl_gene_id = hmg.mouse_ensembl_gene_id
-JOIN species sp               ON sp.species_id = hom.species_id
-LEFT JOIN homology_types ht   ON ht.homology_type_id = hom.homology_type_id
-LEFT JOIN common_ancestors ca ON ca.ancestor_id = hom.ancestor_id
-ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
-
-
-# PLCB2
-
-SET @target_gene = 'Plcb2';
-SELECT 
-    g.gene_accession_id,
-    g.gene_symbol,
-    hg.hgnc_id,
-    hg.human_gene_symbol,
-    hg.human_gene_name,
-    d.do_id,
-    d.do_term_name,
-    dmg.mgi_genotype_id
-FROM genes g
-LEFT JOIN human_genes hg            ON hg.gene_accession_id = g.gene_accession_id
-LEFT JOIN gene_diseases gd          ON gd.hgnc_id = hg.hgnc_id
-LEFT JOIN diseases d                ON d.do_id = gd.do_id
-LEFT JOIN disease_model_genotypes dmg ON dmg.gene_disease_id = gd.gene_disease_id
-WHERE g.gene_symbol = @target_gene;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    s.strain_name,
-    ls.life_stage_name,
-    p.parameter_stable_id,
-    p.parameter_name,
-    p.parameter_description,
-    pr.procedure_name,
-    pr.is_mandatory,
-    pg.group_name AS parameter_group,
-    an.p_value,
-    an.passed_sop
-FROM genes g
-JOIN alleles a                      ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an                    ON an.allele_symbol = a.allele_symbol
-JOIN strains s                      ON s.strain_id = an.strain_id
-JOIN life_stages ls                 ON ls.life_stage_id = an.life_stage_id
-JOIN parameters p                   ON p.parameter_stable_id = an.parameter_stable_id
-LEFT JOIN parameter_procedures pp   ON pp.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN procedures pr             ON pr.procedure_id = pp.procedure_id
-LEFT JOIN parameter_group_members pgm ON pgm.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN parameter_groups pg       ON pg.group_id = pgm.group_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.p_value ASC;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    ls.life_stage_name,
-    t.tissue_name,
-    es.status_name AS expression_status
-FROM genes g
-JOIN alleles a                ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an              ON an.allele_symbol = a.allele_symbol
-JOIN life_stages ls           ON ls.life_stage_id = an.life_stage_id
-JOIN lacz_expression le       ON le.analysis_id = an.analysis_id
-JOIN tissues t                ON t.tissue_id = le.tissue_id
-JOIN expression_statuses es   ON es.status_id = le.status_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.analysis_id, t.tissue_name;
-
-SELECT 
-    g.gene_symbol,
-    hmg.mouse_ensembl_gene_id,
-    sp.species_name AS target_species,
-    hom.target_gene_stable_id,
-    hom.target_gene_name,
-    ht.homology_type_name AS homology_type,
-    ca.ancestor_name AS last_common_ancestor,
-    hom.pct_target_identical_to_query
-FROM query_genes q
-JOIN genes g                  ON g.gene_accession_id = q.gene_accession_id
-JOIN homology_mouse_genes hmg ON hmg.gene_accession_id = g.gene_accession_id
-JOIN homologs hom             ON hom.mouse_ensembl_gene_id = hmg.mouse_ensembl_gene_id
-JOIN species sp               ON sp.species_id = hom.species_id
-LEFT JOIN homology_types ht   ON ht.homology_type_id = hom.homology_type_id
-LEFT JOIN common_ancestors ca ON ca.ancestor_id = hom.ancestor_id
-ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
-
-
-# FKBP6
-SET @target_gene = 'Fkbp6';
-SELECT 
-    g.gene_accession_id,
-    g.gene_symbol,
-    hg.hgnc_id,
-    hg.human_gene_symbol,
-    hg.human_gene_name,
-    d.do_id,
-    d.do_term_name,
-    dmg.mgi_genotype_id
-FROM genes g
-LEFT JOIN human_genes hg            ON hg.gene_accession_id = g.gene_accession_id
-LEFT JOIN gene_diseases gd          ON gd.hgnc_id = hg.hgnc_id
-LEFT JOIN diseases d                ON d.do_id = gd.do_id
-LEFT JOIN disease_model_genotypes dmg ON dmg.gene_disease_id = gd.gene_disease_id
-WHERE g.gene_symbol = @target_gene;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    s.strain_name,
-    ls.life_stage_name,
-    p.parameter_stable_id,
-    p.parameter_name,
-    p.parameter_description,
-    pr.procedure_name,
-    pr.is_mandatory,
-    pg.group_name AS parameter_group,
-    an.p_value,
-    an.passed_sop
-FROM genes g
-JOIN alleles a                      ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an                    ON an.allele_symbol = a.allele_symbol
-JOIN strains s                      ON s.strain_id = an.strain_id
-JOIN life_stages ls                 ON ls.life_stage_id = an.life_stage_id
-JOIN parameters p                   ON p.parameter_stable_id = an.parameter_stable_id
-LEFT JOIN parameter_procedures pp   ON pp.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN procedures pr             ON pr.procedure_id = pp.procedure_id
-LEFT JOIN parameter_group_members pgm ON pgm.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN parameter_groups pg       ON pg.group_id = pgm.group_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.p_value ASC;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    ls.life_stage_name,
-    t.tissue_name,
-    es.status_name AS expression_status
-FROM genes g
-JOIN alleles a                ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an              ON an.allele_symbol = a.allele_symbol
-JOIN life_stages ls           ON ls.life_stage_id = an.life_stage_id
-JOIN lacz_expression le       ON le.analysis_id = an.analysis_id
-JOIN tissues t                ON t.tissue_id = le.tissue_id
-JOIN expression_statuses es   ON es.status_id = le.status_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.analysis_id, t.tissue_name;
-
-SELECT 
-    g.gene_symbol,
-    hmg.mouse_ensembl_gene_id,
-    sp.species_name AS target_species,
-    hom.target_gene_stable_id,
-    hom.target_gene_name,
-    ht.homology_type_name AS homology_type,
-    ca.ancestor_name AS last_common_ancestor,
-    hom.pct_target_identical_to_query
-FROM query_genes q
-JOIN genes g                  ON g.gene_accession_id = q.gene_accession_id
-JOIN homology_mouse_genes hmg ON hmg.gene_accession_id = g.gene_accession_id
-JOIN homologs hom             ON hom.mouse_ensembl_gene_id = hmg.mouse_ensembl_gene_id
-JOIN species sp               ON sp.species_id = hom.species_id
-LEFT JOIN homology_types ht   ON ht.homology_type_id = hom.homology_type_id
-LEFT JOIN common_ancestors ca ON ca.ancestor_id = hom.ancestor_id
-ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
-
-# MGST3
-SET @target_gene = 'Mgst3';
-SELECT 
-    g.gene_accession_id,
-    g.gene_symbol,
-    hg.hgnc_id,
-    hg.human_gene_symbol,
-    hg.human_gene_name,
-    d.do_id,
-    d.do_term_name,
-    dmg.mgi_genotype_id
-FROM genes g
-LEFT JOIN human_genes hg            ON hg.gene_accession_id = g.gene_accession_id
-LEFT JOIN gene_diseases gd          ON gd.hgnc_id = hg.hgnc_id
-LEFT JOIN diseases d                ON d.do_id = gd.do_id
-LEFT JOIN disease_model_genotypes dmg ON dmg.gene_disease_id = gd.gene_disease_id
-WHERE g.gene_symbol = @target_gene;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    s.strain_name,
-    ls.life_stage_name,
-    p.parameter_stable_id,
-    p.parameter_name,
-    p.parameter_description,
-    pr.procedure_name,
-    pr.is_mandatory,
-    pg.group_name AS parameter_group,
-    an.p_value,
-    an.passed_sop
-FROM genes g
-JOIN alleles a                      ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an                    ON an.allele_symbol = a.allele_symbol
-JOIN strains s                      ON s.strain_id = an.strain_id
-JOIN life_stages ls                 ON ls.life_stage_id = an.life_stage_id
-JOIN parameters p                   ON p.parameter_stable_id = an.parameter_stable_id
-LEFT JOIN parameter_procedures pp   ON pp.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN procedures pr             ON pr.procedure_id = pp.procedure_id
-LEFT JOIN parameter_group_members pgm ON pgm.parameter_stable_id = p.parameter_stable_id
-LEFT JOIN parameter_groups pg       ON pg.group_id = pgm.group_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.p_value ASC;
-
-SELECT 
-    g.gene_symbol,
-    a.allele_symbol,
-    an.analysis_id,
-    ls.life_stage_name,
-    t.tissue_name,
-    es.status_name AS expression_status
-FROM genes g
-JOIN alleles a                ON a.gene_accession_id = g.gene_accession_id
-JOIN analyses an              ON an.allele_symbol = a.allele_symbol
-JOIN life_stages ls           ON ls.life_stage_id = an.life_stage_id
-JOIN lacz_expression le       ON le.analysis_id = an.analysis_id
-JOIN tissues t                ON t.tissue_id = le.tissue_id
-JOIN expression_statuses es   ON es.status_id = le.status_id
-WHERE g.gene_symbol = @target_gene
-ORDER BY an.analysis_id, t.tissue_name;
-
-SELECT 
-    g.gene_symbol,
-    hmg.mouse_ensembl_gene_id,
-    sp.species_name AS target_species,
-    hom.target_gene_stable_id,
-    hom.target_gene_name,
-    ht.homology_type_name AS homology_type,
-    ca.ancestor_name AS last_common_ancestor,
-    hom.pct_target_identical_to_query
-FROM query_genes q
-JOIN genes g                  ON g.gene_accession_id = q.gene_accession_id
-JOIN homology_mouse_genes hmg ON hmg.gene_accession_id = g.gene_accession_id
-JOIN homologs hom             ON hom.mouse_ensembl_gene_id = hmg.mouse_ensembl_gene_id
-JOIN species sp               ON sp.species_id = hom.species_id
-LEFT JOIN homology_types ht   ON ht.homology_type_id = hom.homology_type_id
-LEFT JOIN common_ancestors ca ON ca.ancestor_id = hom.ancestor_id
-ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
-
+### QUERY FOR COLLOBORATORS
 
 # ALL OF THE GENOTYPES OF INTEREST
 # Rnf20, Ivd, Plcb2, Fkbp6, Mgst3
@@ -1280,3 +874,102 @@ ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
 
 
 
+## Alternative version
+
+# looking at significant p values
+# includes the parameter, parameter group, procedure, strain, and life stage
+# used 0.00001 (IMPC)
+
+SELECT
+    g.gene_symbol,
+    a.allele_symbol,
+    an.analysis_id,
+    s.strain_name,
+    ls.life_stage_name,
+    pr.procedure_name,
+    pr.is_mandatory,
+    pg.group_name AS parameter_group,
+    p.parameter_stable_id,
+    p.parameter_name,
+    an.p_value,
+    an.passed_sop
+FROM genes g
+JOIN alleles a
+    ON a.gene_accession_id = g.gene_accession_id
+JOIN analyses an
+    ON an.allele_symbol = a.allele_symbol
+JOIN strains s
+    ON s.strain_id = an.strain_id
+JOIN life_stages ls
+    ON ls.life_stage_id = an.life_stage_id
+JOIN parameters p
+    ON p.parameter_stable_id = an.parameter_stable_id
+LEFT JOIN parameter_procedures pp
+    ON pp.parameter_stable_id = p.parameter_stable_id
+LEFT JOIN procedures pr
+    ON pr.procedure_id = pp.procedure_id
+LEFT JOIN parameter_group_members pgm
+    ON pgm.parameter_stable_id = p.parameter_stable_id
+LEFT JOIN parameter_groups pg
+    ON pg.group_id = pgm.group_id
+WHERE g.gene_symbol IN ('Rnf20', 'Ivd', 'Plcb2', 'Fkbp6', 'Mgst3')
+  AND an.p_value < 0.00001
+ORDER BY
+    g.gene_symbol,
+    an.p_value ASC,
+    pr.procedure_name;
+
+
+# which genes are linked to disease?
+
+SELECT
+    g.gene_accession_id,
+    g.gene_symbol,
+    hg.hgnc_id,
+    hg.human_gene_symbol,
+    hg.human_gene_name,
+    d.do_id,
+    d.do_term_name,
+    CASE
+        WHEN d.do_id IS NOT NULL THEN 'Yes'
+        ELSE 'No'
+    END AS linked_to_disease
+FROM genes g
+LEFT JOIN human_genes hg
+    ON hg.gene_accession_id = g.gene_accession_id
+LEFT JOIN gene_diseases gd
+    ON gd.hgnc_id = hg.hgnc_id
+LEFT JOIN diseases d
+    ON d.do_id = gd.do_id
+WHERE g.gene_symbol IN ('Rnf20', 'Ivd', 'Plcb2', 'Fkbp6', 'Mgst3')
+ORDER BY
+    g.gene_symbol,
+    d.do_term_name;
+
+# which genes are linked with Ensembl ID and at least one homology match?
+
+SELECT
+    g.gene_symbol,
+    hmg.mouse_ensembl_gene_id,
+    sp.species_name AS target_species,
+    hom.target_gene_stable_id,
+    hom.target_gene_name,
+    ht.homology_type_name AS homology_type,
+    ca.ancestor_name AS last_common_ancestor,
+    hom.pct_target_identical_to_query
+FROM genes g
+JOIN homology_mouse_genes hmg
+    ON hmg.gene_accession_id = g.gene_accession_id
+JOIN homologs hom
+    ON hom.mouse_ensembl_gene_id = hmg.mouse_ensembl_gene_id
+JOIN species sp
+    ON sp.species_id = hom.species_id
+LEFT JOIN homology_types ht
+    ON ht.homology_type_id = hom.homology_type_id
+LEFT JOIN common_ancestors ca
+    ON ca.ancestor_id = hom.ancestor_id
+WHERE g.gene_symbol IN ('Rnf20', 'Ivd', 'Plcb2', 'Fkbp6', 'Mgst3')
+ORDER BY
+    g.gene_symbol,
+    sp.species_name,
+    hom.pct_target_identical_to_query DESC;
