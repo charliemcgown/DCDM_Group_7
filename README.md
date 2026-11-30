@@ -1,12 +1,67 @@
-# DCDM_Group_7
+# DCDM Group 7: IMPC Mouse Phenotyping Data Pipeline, Relational Database & RShiny Dashboard
 Coursework for Data Cleaning and Data Management module
 
-A README is often the first item a visitor will see when visiting your repository. README files typically include information on:
+## Project Overview
+This repository contains the reproducible data-cleaning pipeline, relational database schema and dump, SQL demonstration queries, and interactive RShiny dashboard developed for analysing International Mouse Phenotyping Consortium (IMPC) knockout data alongside supplementary gene–disease, cross-species homology, and parameter metadata.
 
-What the project does
-Why the project is useful
-How users can get started with the project
-Where users can get help with your project
-Who maintains and contributes to the project
+The workflow standardises raw IMPC phenotype records and supplementary files against a revised Standard Operating Procedure (SOP), stores the curated outputs in a normalised MySQL database, and enables interactive exploration of gene knockout effects and phenotypic clusters via RShiny.
 
-List the exact R version, R packages (tidyverse/dplyr, shiny, etc.), MySQL (9.7.2), and DBeaver (26.2.2) versions in README.md
+## Repository Structure
+
+NEED TO INCLUDE AT THE END 
+
+## Software & Environment Versions
+RStudio: 2026.10.0+233
+
+Data cleaning & manipulation: tidyverse ([version]), dplyr ([version]), tidyr ([version]), stringr ([version]), readr ([version])
+
+RShiny dashboard & visualisation: shiny ([version]), ggplot2 ([version]), plotly ([version]), pheatmap / ComplexHeatmap ([version]) (update to match your app.R libraries)
+
+Database Design: drawDB
+
+Database Engine: MySQL 9.7.2
+
+Database Client: DBeaver Community Edition 26.2.2
+
+## Workflow Summary
+# 1. Data Access & Governance
+Raw IMPC data (27,919 .csv files) and supplementary files were accessed and egressed via KCL's Trusted Research Environment (TRE) (\\rds.er.kcl.ac.uk\<project_id>) following formal egress approval.
+
+# 2. Primary IMPC Data Cleaning (scripts/ 
+Merges all 27,919 .csv files into a single unified phenotype table.
+Corrects typographical errors, standardises character casing, trims whitespace, and strips non-standard characters.
+Removes and logs rows with missing (NA) values in required fields, while permitting NA values in lacz_* annotation columns (flagged via a dedicated QC column).
+
+Validates records against an updated SOP:
+- analysis_id: length requirement adjusted from 15 to 12 characters.
+- lacz_*: maximum character limit increased from 19 to 20 to accommodate "Tissue not available".
+- strain_name: maximum character limit increased from 25 to 26.
+
+Deduplicates analysis_id entries by retaining the first occurrence and logging whether discarded duplicates were identical or differed in specific columns.
+Outputs data_cleaned.csv and a separate data_failed.csv recording the failure step and reason for every excluded record.
+
+# 3. Supplementary File Curation (scripts/
+Bespoke Homology Data: Converted from .txt to .csv, filtered to retain entries with a valid mouse Ensembl ID and at least one human/chimpanzee homology match, reshaped from wide to long format to remove duplicate pairs, and cross-referenced against data_cleaned.csv by gene symbol.
+
+Gene–Disease Links: Standardised missing values and split multi-value |-delimited mouse_genotype_id entries into atomic rows (1NF) for relational linking.
+
+Parameter Descriptions & Grouping: Deduplicated records, standardised NA values, validated stable IDs (15–20 characters), corrected corrupted "Naive" strings, and partitioned parameters into 14 parameter group .csv files (3 collaborator-specified groups + 11 additional groups).
+
+# 4. Relational Database (database/)
+Designed a normalised, extensible schema in drawDB (database/schema_drawdb.png) using linking tables to eliminate redundancy.
+
+Built and populated the schema in MySQL 9.7.2 via DBeaver 26.2.2, exported the database dump (database/impc_database_dump.sql), and uploaded it to the HPC.
+
+Demonstrated database functionality using scripts/03_demonstration_queries.sql to retrieve significant phenotype procedures, disease associations, and homology coverage for target genes.
+
+# 5. Interactive RShiny Dashboard (scripts/shiny_app/app.R)
+Built directly from data_cleaned.csv, providing three core views:
+
+- Gene Knockout Explorer: Displays statistical phenotype scores across all tested phenotypes for a selected knockout mouse, highlighting significant traits.
+
+- Phenotype Comparison View: Compares statistical scores across all knockout mouse lines for a selected phenotype.
+
+- Phenotypic Clustering: Identifies clusters of genes exhibiting similar multi-phenotype profiles.
+
+
+
