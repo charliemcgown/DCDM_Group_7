@@ -9,7 +9,7 @@ library(pheatmap)
 
 # 1. Data Preparation ---------------------------------
 
-data <- read.csv("data_cleaned.csv")
+data <- read.csv("../../results/data_cleaned.csv")
 
 ##1.1 Check the data --------------
 dim(data)
