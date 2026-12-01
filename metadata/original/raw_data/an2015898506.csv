@@ -1,0 +1,20 @@
+"gene_accession_id","MGI:2441738"
+"gene_symbol","Npsr1"
+"allele_symbol",NA
+"strain_name","C57BL/6NTac"
+"parameter_stable_id","IMPC_PAT_009_002"
+"p_value","1"
+"parameter_name","Lung"
+"mouse_life_stage","Early adult"
+"lacz_blood",NA
+"lacz_brain","expression"
+"lacz_colon",NA
+"lacz_eye","no expression"
+"lacz_heart","no expres-sion"
+"lacz_kidney","ambigu*ous"
+"lacz_liver","no expression"
+"lacz_lung","no expressi#on"
+"lacz_skeletal_muscle","no expression"
+"lacz_skin","no expression"
+"lacz_vascular_system","no expression"
+"analysis_id","an2015898506"
