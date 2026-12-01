@@ -54,8 +54,9 @@ Built and populated the schema in MySQL 9.7.2 via DBeaver 26.2.2 (scripts/MySQL/
 
 Demonstrated database functionality using scripts/MySQL/database_script_group7.sql to retrieve significant phenotype procedures, disease associations, and homology coverage for target genes.
 
-## 5. Interactive RShiny Dashboard (scripts/R_shiny/app.R)
-Built directly from data_cleaned.csv, providing three core views:
+## 5. Interactive RShiny Dashboard (results/R_Shiny)
+Can load the app directly from dashboard link found in (results/R_Shiny).
+Built directly from data_cleaned.csv (scripts/R_shiny/app_G7.R), providing three core views:
 
 - Gene Knockout Explorer: Displays statistical phenotype scores across all tested phenotypes for a selected knockout mouse, highlighting significant traits.
 
