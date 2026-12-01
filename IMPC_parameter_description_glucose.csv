@@ -1,0 +1,8 @@
+"source_row","impc_parameter_orig_id","parameter_name","parameter_description","parameter_stable_id","parameterId"
+758,37395,"Glucose","glucose","IMPC_CBC_018_001","IMPC_CBC_018_001"
+883,18302,"Blood glucose concentration","blood glucose concentration","IMPC_IPG_002_001","IMPC_IPG_002_001"
+891,18310,"Fasted blood glucose concentration",NA,"IMPC_IPG_010_001","IMPC_IPG_010_001"
+892,18311,"Initial response to glucose challenge",NA,"IMPC_IPG_011_001","IMPC_IPG_011_001"
+893,18312,"Area under glucose response curve",NA,"IMPC_IPG_012_001","IMPC_IPG_012_001"
+1591,30295,"Glucose","glucose","IMPC_CBC_018_001","IMPC_CBC_018_001"
+3172,21469,"Glucose","glucose","IMPC_CBC_018_001","IMPC_CBC_018_001"
