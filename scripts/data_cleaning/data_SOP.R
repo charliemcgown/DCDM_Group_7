@@ -43,12 +43,12 @@ library(dplyr)
 library(stringr)
 #setwd("~/OneDrive - King's College London/Msc Bioinformatics/data cleaning and management/group coursework/Group DCDM")
 library(readr)
-IMPC_SOP_2026_modified <- read_csv("Group7_RawData/IMPC_SOP_2026_modified.csv")
+IMPC_SOP_2026_modified <- read_csv("../../metadata/modified/IMPC_SOP_2026_modified.csv")
 View(IMPC_SOP_2026_modified)
 sop<-IMPC_SOP_2026_modified
 
 files <- list.files(
-  path = "Group7_RawData/group7_data",
+  path = "../../metadata/original/raw_data",
   pattern = "*.csv",
   full.names = TRUE,
   recursive = FALSE
@@ -142,7 +142,7 @@ row.names(combined_data) <- read.csv(passed_files[1], header = FALSE)[, 1]
 colnames(combined_data) <- combined_data[20,]
 combined_data <- t(combined_data)
 
-write.csv(combined_data, "combined_raw.csv")
+write.csv(combined_data, "../../results/combined_raw.csv")
 
 #Manual modifications
 data <- as.data.frame(combined_data)
@@ -453,7 +453,7 @@ data_cleaned$allele_symbol[data_cleaned$gene_accession_id == "MGI:95929"] <- 	"H
 data_cleaned$gene_symbol[data_cleaned$gene_accession_id == "MGI:95917"] <- 	"H2-M5"
 data_cleaned$allele_symbol[data_cleaned$gene_accession_id == "MGI:95917"] <- 	"H2-M5<tm1(KOMP)Wtsi>"
 
-write.csv(data_cleaned, "data_cleaned.csv", row.names = FALSE)
+write.csv(data_cleaned, "../../results/data_cleaned.csv", row.names = FALSE)
 
 
                       
@@ -464,7 +464,7 @@ write.csv(data_cleaned, "data_cleaned.csv", row.names = FALSE)
 if (length(failed_log) > 0) {
   data_failed <- bind_rows(failed_log) %>%
     relocate(analysis_id, qc_step, fail_reason)
-  write.csv(data_failed, "data_failed.csv", row.names = FALSE)
+  write.csv(data_failed, "../../results/data_failed.csv", row.names = FALSE)
   print(table(data_failed$qc_step))   # number of failures at each step
 } else {
   data_failed <- data.frame()
