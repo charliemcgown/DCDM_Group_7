@@ -14,7 +14,7 @@
 #1. load library and data
 library(dplyr)
 library(readr)
-IMPC_parameter_description <- read_csv("IMPC_parameter_description.csv")
+IMPC_parameter_description <- read_csv("../../metadata/modified/IMPC_parameter_description.csv")
 View(IMPC_parameter_description)
 data <- IMPC_parameter_description
 
@@ -72,7 +72,7 @@ for (row in 1:nrow(data_cleaned)){
 
 
 #6. Save file
-write.csv(data_cleaned,"IMPC_parameter_description_cleaned.csv",row.names = FALSE)
+write.csv(data_cleaned,"../../results/grouping_parameters/IMPC_parameter_description_cleaned.csv",row.names = FALSE)
 
 #7. Grouping parameters
 parameter_group <- c("weight","brain","image","cd8","bone","kidney",
@@ -81,7 +81,7 @@ parameter_group <- c("weight","brain","image","cd8","bone","kidney",
 groupAndSave <- function(keyword){
   data_group <- data_cleaned %>%
     filter(grepl(keyword, parameter_name, ignore.case = TRUE))
-  fileName <- paste0("IMPC_parameter_description_", keyword, ".csv")
+  fileName <- paste0("../../results/grouping_parameters/IMPC_parameter_description_", keyword, ".csv")
   write.csv(data_group, fileName, row.names = FALSE)
   print(paste(keyword, ":", nrow(data_group), "rows"))
 }
