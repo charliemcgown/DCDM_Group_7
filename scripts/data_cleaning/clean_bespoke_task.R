@@ -1,6 +1,6 @@
 # load data 
 library(readr)
-bespokeTask_hml <- read_csv("bespokeTask_hml.csv")
+bespokeTask_hml <- read_csv("../../metadata/modified/bespokeTask_hml.csv")
 View(bespokeTask_hml)
 
 
@@ -170,18 +170,18 @@ table(gene_overlap$in_dataset)
 
 
 # export as csv
-write_csv(homology_long, "bespoke_homology_long_unique.csv") # one row per unique mouse-homolog pair (51,881 rows)
+write_csv(homology_long, "../../results/bespoke_task/bespoke_homology_long_unique.csv") # one row per unique mouse-homolog pair (51,881 rows)
 
 # Genes dropped because they have no homology match 
 rejected_genes <- hml_cleaned %>%
   group_by(`Gene stable ID`) %>%
   filter(!any(keep)) %>%
   distinct(`Gene stable ID`, `Gene name`)
-write_csv(rejected_genes, "bespoke_rejected_genes.csv")
+write_csv(rejected_genes, "../../results/bespoke_task/bespoke_rejected_genes.csv")
 
 # Genes that match the cleaned data
 genes_matched <- gene_overlap %>% filter(in_dataset)
-write_csv(genes_matched, "bespoke_genes_matched.csv")
+write_csv(genes_matched, "../../results/bespoke_task/bespoke_genes_matched.csv")
 
 # Genes that do not match the cleaned data
 genes_not_matched <- gene_overlap %>%
@@ -189,7 +189,7 @@ genes_not_matched <- gene_overlap %>%
   mutate(reason = if_else(is.na(mouse_gene_name),
                           "No gene name, cannot match by symbol",
                           "Named, not found in dataset"))
-write_csv(genes_not_matched, "bespoke_genes_not_matched.csv")
+write_csv(genes_not_matched, "../../results/bespoke_task/bespoke_genes_not_matched.csv")
 
 # bespoke_homology_long_unique - has a homology match
 # bespoke_rejected_genes - doesnt have a homology match
