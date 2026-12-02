@@ -13,11 +13,11 @@ The workflow standardises raw IMPC phenotype records and supplementary files aga
 # Software & Environment Versions
 R: 4.6.1 (2026-06-24)
 
-RStudio: 2026.10.0+233
+RStudio: 2026.10.0+233 and 2026.9.0+174
 
 Data cleaning & manipulation: tidyverse ([2.0.0]), dplyr ([1.2.1]), tidyr ([1.3.2]), stringr ([1.6.0]), readr ([2.2.0])
 
-RShiny dashboard & visualisation: shiny ([1.14.0]), ggplot2 ([4.0.3] and [4.0.4]), dplyr ([1.2.1]), tidy ([1.3.2]), pheatmap ([1.0.13])
+RShiny dashboard & visualisation: shiny ([1.14.0]), ggplot2 ([4.0.3] and [4.0.4]), dplyr ([1.2.1]), tidyr ([1.3.2]), pheatmap ([1.0.13])
 
 Full R shiny session information is available in [RShiny_sessionInfo.txt](scripts/R_shiny/RShiny_sessionInfo.txt).
 
