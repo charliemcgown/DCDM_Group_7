@@ -8,4 +8,4 @@ parameter_stable_id,String,15,20,IMPC_GRS_009_001,ID of phenotyping parameter; a
 parameter_name,String,2,200,Forelimb and hindlimb grip strength measurement mean,Name of phenotyping parameter
 p_value,Float,0,1,0.8004226,Statistical output of the analysis
 allele_symbol,String,10,35,Scart2<tm1b(KOMP)Wtsi>,"Must match gene_symbol, can be used to access more info about specific mutation. Follows standard International Committee on Standardized Genetic Nomenclature for Mice; must have properly closed parentheses and angle brackets. "
-lacz_*,String,7,19,no expression,"Expression data using the lacZ reporter gene to map where mouse genes are expressed in different tissues. Values are: No data, ambiguous, expression, imageOnly, no expression, tissue not available. "
+lacz_*,String,7,20,no expression,"Expression data using the lacZ reporter gene to map where mouse genes are expressed in different tissues. Values are: No data, ambiguous, expression, imageOnly, no expression, tissue not available. "
