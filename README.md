@@ -8,16 +8,61 @@ The workflow standardises raw IMPC phenotype records and supplementary files aga
 
 # Repository Structure
 
-### NEED TO INCLUDE AT THE END - extra which will look nice
+DCDM_Group_7/
+├── README.md
+├── .gitignore
+├── metadata/
+│   ├── original/                              
+│   │   ├── bespokeInstuctions_homology.txt
+│   │   ├── bespokeTask_hml.txt
+│   │   ├── Disease_information.txt
+│   │   ├── group7_query_genes.csv
+│   │   ├── IMPC_parameter_description.txt
+│   │   ├── IMPC_procedure.txt
+│   │   ├── IMPC_SOP_2026.csv
+│   │   └── raw_data/                   
+│   └── modified/                              
+│       ├── bespokeTask_hml.csv
+│       ├── Disease_information.csv
+│       ├── IMPC_parameter_description.csv
+│       ├── IMPC_procedure.csv
+│       └── IMPC_SOP_2026_modified.csv
+├── scripts/
+│   ├── data_cleaning/                       
+│   │   ├── clean_bespoke_task.R
+│   │   ├── data_SOP_final.R
+│   │   ├── Disease_cleaning.R
+│   │   └── Parameter_cleaning_grouping.R
+│   ├── MySQL/
+│   │   └── database_script_group7.sql        
+│   └── R_Shiny/
+│       └── app_G7.R                          
+└── results/
+    ├── bespoke_task/                          # Outputs of the bespoke homology task
+    │   ├── bespoke_genes_matched.csv
+    │   ├── bespoke_genes_not_matched.csv
+    │   ├── bespoke_homology_long_unique.csv
+    │   └── bespoke_rejected_genes.csv
+    ├── database/
+    │   ├── dump_database7.sql               
+    │   └── Group7DCDM schema.png            
+    ├── grouping_parameters/                  
+    ├── Disease_information_cleaned.csv       
+    ├── IMPC_procedure_cleaned.csv             
+    ├── combined_raw.csv                     
+    ├── data_cleaned.csv                       
+    ├── data_failed.csv                        
+    └── R_shiny 
+    
 
 # Software & Environment Versions
 R: 4.6.1 (2026-06-24)
 
 RStudio: 2026.10.0+233 and 2026.9.0+174
 
-Data cleaning & manipulation: tidyverse ([2.0.0]), dplyr ([1.2.1]), tidyr ([1.3.2]), stringr ([1.6.0]), readr ([2.2.0])
+Data cleaning & manipulation: tidyverse (2.0.0), dplyr (1.2.1), tidyr (1.3.2), stringr (1.6.0), readr (2.2.0)
 
-RShiny dashboard & visualisation: shiny ([1.14.0]), ggplot2 ([4.0.3] and [4.0.4]), dplyr ([1.2.1]), tidyr ([1.3.2]), pheatmap ([1.0.13])
+RShiny dashboard & visualisation: shiny (1.14.0), ggplot2 (4.0.3) and (4.0.4), dplyr (1.2.1), tidyr (1.3.2), pheatmap (1.0.13)
 
 Full R shiny session information is available in [RShiny_sessionInfo.txt](scripts/R_shiny/RShiny_sessionInfo.txt).
 
