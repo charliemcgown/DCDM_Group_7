@@ -39,7 +39,7 @@ DCDM_Group_7/
 │   └── R_Shiny/
 │       └── app_G7.R                          
 └── results/
-    ├── bespoke_task/                          # Outputs of the bespoke homology task
+    ├── bespoke_task/                          
     │   ├── bespoke_genes_matched.csv
     │   ├── bespoke_genes_not_matched.csv
     │   ├── bespoke_homology_long_unique.csv
