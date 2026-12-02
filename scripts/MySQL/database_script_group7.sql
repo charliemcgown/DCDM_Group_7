@@ -878,7 +878,7 @@ ORDER BY g.gene_symbol, sp.species_name, hom.pct_target_identical_to_query DESC;
 
 # looking at significant p values
 # includes the parameter, parameter group, procedure, strain, and life stage
-# used 0.00001 (IMPC)
+# used 0.0001 (IMPC)
 
 SELECT
     g.gene_symbol,
@@ -913,7 +913,7 @@ LEFT JOIN parameter_group_members pgm
 LEFT JOIN parameter_groups pg
     ON pg.group_id = pgm.group_id
 WHERE g.gene_symbol IN ('Rnf20', 'Ivd', 'Plcb2', 'Fkbp6', 'Mgst3')
-  AND an.p_value < 0.00001
+  AND an.p_value < 0.0001
 ORDER BY
     g.gene_symbol,
     an.p_value ASC,
