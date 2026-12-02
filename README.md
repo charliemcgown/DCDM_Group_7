@@ -8,6 +8,7 @@ The workflow standardises raw IMPC phenotype records and supplementary files aga
 
 # Repository Structure
 
+```text
 DCDM_Group_7/
 ├── README.md
 ├── .gitignore
@@ -52,7 +53,8 @@ DCDM_Group_7/
     ├── combined_raw.csv                     
     ├── data_cleaned.csv                       
     ├── data_failed.csv                        
-    └── R_shiny 
+    └── R_shiny
+```
     
 
 # Software & Environment Versions
