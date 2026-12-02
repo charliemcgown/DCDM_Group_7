@@ -19,7 +19,7 @@ Data cleaning & manipulation: tidyverse ([2.0.0]), dplyr ([1.2.1]), tidyr ([1.3.
 
 RShiny dashboard & visualisation: shiny ([1.14.0]), ggplot2 ([4.0.3] and [4.0.4]), dplyr ([1.2.1]), tidy ([1.3.2]), pheatmap ([1.0.13])
 
-Full R shiny session information is available in [RShiny_sessionInfo.txt](scripts/RShiny_sessionInfo.txt).
+Full R shiny session information is available in [RShiny_sessionInfo.txt](scripts/R_shiny/RShiny_sessionInfo.txt).
 
 Database Design: drawDB
 
