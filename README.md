@@ -1,5 +1,5 @@
 # DCDM Group 7: IMPC Mouse Phenotyping Data Pipeline, Relational Database & RShiny Dashboard
-Coursework for Data Cleaning and Data Management module
+Coursework for Data Cleaning and Data Management module 7BBG1003
 
 # Project Overview
 This repository contains the reproducible data-cleaning pipeline, relational database schema and dump, SQL demonstration queries, and interactive RShiny dashboard developed for analysing International Mouse Phenotyping Consortium (IMPC) knockout data alongside supplementary gene–disease, cross-species homology, and parameter metadata.
